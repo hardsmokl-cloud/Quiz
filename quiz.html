@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Neon Quiz</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+background: radial-gradient(circle at top, #0f0c29, #302b63, #24243e);
+overflow:hidden;
+}
+
+/* neonowe pudełko */
+#quiz{
+background: rgba(0,0,0,0.6);
+padding:30px;
+border-radius:15px;
+max-width:750px;
+margin:80px auto;
+box-shadow: 0 0 20px #00f0ff, 0 0 40px #ff00ff;
+}
+
+h1{
+color:#00f0ff;
+text-shadow:0 0 10px #00f0ff,0 0 20px #ff00ff;
+}
+
+input{
+padding:12px;
+font-size:18px;
+width:70%;
+border:none;
+border-radius:10px;
+outline:none;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+margin-top:15px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#00f0ff;
+color:black;
+font-weight:bold;
+box-shadow:0 0 15px #00f0ff;
+}
+
+button:hover{
+background:#ff00ff;
+box-shadow:0 0 15px #ff00ff;
+color:white;
+}
+
+#odp{
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+}
+
+#wynik{
+margin-top:20px;
+font-size:20px;
+}
+
+/* fajerwerki */
+.particle{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+pointer-events:none;
+animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:translate(0,0);opacity:1}
+100%{transform:translate(var(--x),var(--y));opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="quiz">
+
+<h1>⚡ NEON QUIZ ⚡</h1>
+
+<h2 id="pytanie"></h2>
+
+<input id="userOdp" placeholder="Twoja odpowiedź">
+
+<br>
+
+<button onclick="sprawdz()">Sprawdź</button>
+
+<div id="odp"></div>
+<div id="wynik"></div>
+
+<br>
+
+<button onclick="nowe()">Następne pytanie</button>
+
+</div>
+
+<script>
+
+let pytania = [
+["W którym roku odbyła się Bitwa pod Grunwaldem?","1410"],
+["Kto był pierwszym królem Polski?","Bolesław Chrobry"],
+["Najdłuższa rzeka w Polsce","Wisła"],
+["Stolica Francji","Paryż"],
+["7 × 8","56"],
+["Autor Pan Tadeusz","Adam Mickiewicz"],
+["Co oznacza CPU","Central Processing Unit"],
+["Największy kontynent","Azja"]
+];
+
+let aktualne;
+let punkty=0;
+let liczba=0;
+
+function nowe(){
+document.getElementById("odp").innerText="";
+document.getElementById("userOdp").value="";
+
+aktualne = pytania[Math.floor(Math.random()*pytania.length)];
+
+document.getElementById("pytanie").innerText = aktualne[0];
+}
+
+function sprawdz(){
+
+let user = document.getElementById("userOdp").value;
+
+liczba++;
+
+if(user.toLowerCase().trim() == aktualne[1].toLowerCase()){
+
+punkty++;
+document.getElementById("odp").innerText="✅ Dobrze! " + aktualne[1];
+fajerwerki();
+
+}else{
+document.getElementById("odp").innerText="❌ Źle. Poprawna odpowiedź: " + aktualne[1];
+}
+
+document.getElementById("wynik").innerText="Wynik: "+punkty+" / "+liczba;
+
+/* ⛔ NIE od razu nowe pytanie */
+
+setTimeout(()=>{
+nowe();
+}, 2000); // 4 sekundy na zobaczenie odpowiedzi
+}
+
+/* 🎆 FAJERWERKI */
+function fajerwerki(){
+for(let i=0;i<40;i++){
+
+let p=document.createElement("div");
+p.classList.add("particle");
+
+p.style.left="50%";
+p.style.top="50%";
+
+let angle=Math.random()*2*Math.PI;
+let distance=Math.random()*200;
+
+p.style.setProperty("--x", Math.cos(angle)*distance+"px");
+p.style.setProperty("--y", Math.sin(angle)*distance+"px");
+
+p.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+
+document.body.appendChild(p);
+
+setTimeout(()=>p.remove(),1000);
+}
+}
+
+nowe();
+
+</script>
+
+</body>
+</html>
